@@ -16,7 +16,7 @@ const HEADLINES = [
   'run your own race.',
   'their opinion. your life.',
 ];
-const TAGLINE = 'one thing a week to help you play your own game.';
+const TAGLINE = 'one thing a week to help you focus on becoming who and what you want to be.';
 const EXT = process.env.PYOG_EXT ?? '';
 const today = process.env.PYOG_TODAY ?? siteToday();
 

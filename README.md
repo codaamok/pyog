@@ -1,6 +1,6 @@
 # pyog.uk
 
-One thing a week to help you play your own game.
+One thing a week to help you focus on becoming who and what you want to be.
 
 ## Add a week
 
