@@ -13,6 +13,8 @@ const HEADLINES = [
   'not your noise.',
   'mute the crowd.',
   'less noise. more you.',
+  'run your own race.',
+  'their opinion. your life.',
 ];
 const TAGLINE = 'one thing a day to help you play your own game.';
 const EXT = process.env.PYOG_EXT ?? '';
