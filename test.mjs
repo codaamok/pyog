@@ -31,11 +31,12 @@ test('days are numbered by date, and mistakes stop the build', () => {
   assert.throws(() => loadDays([file('2027-01-01.md', 'title: t\nkind: video\nurl: https://vimeo.com/1')]), /YouTube/);
 });
 
-test('a draft takes the next empty day, and repeats are refused', () => {
+test('a draft takes the next free Monday, and repeats are refused', () => {
   const link = (u) => `---\ntitle: t\nkind: link\nurl: ${u}\n---\nbody`;
-  const files = [{ name: '2026-12-30.md', text: link('https://a.com/1') }, { name: '2027-01-01.md', text: link('https://a.com/2') }];
-  assert.equal(place(files, link('https://a.com/3'), '2026-12-29').name, '2026-12-31.md');
-  assert.equal(place(files, link('https://a.com/3'), '2026-12-31').name, '2027-01-02.md');
-  assert.throws(() => place(files, link('https://a.com/1'), '2026-12-29'), /already on 2026-12-30/);
-  assert.throws(() => place(files, link('http://a.com/3'), '2026-12-29'), /https/);
+  const files = [{ name: '2027-01-04.md', text: link('https://a.com/1') }, { name: '2027-01-11.md', text: link('https://a.com/2') }];
+  const next = (today) => place(files, link('https://a.com/3'), today).name;
+  assert.equal(next('2026-12-24'), '2026-12-28.md');
+  assert.equal(next('2026-12-28'), '2027-01-18.md');
+  assert.throws(() => place(files, link('https://a.com/1'), '2026-12-24'), /already on 2027-01-04/);
+  assert.throws(() => place(files, link('http://a.com/3'), '2026-12-24'), /https/);
 });

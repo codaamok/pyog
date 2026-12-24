@@ -1,17 +1,17 @@
-// The queue of upcoming days.
+// The queue of upcoming posts, one each Monday. Only approved posts belong here.
 //   node queue.mjs             list what's coming up
-//   node queue.mjs draft.md    check a draft and give it the next empty day
+//   node queue.mjs draft.md    check an approved draft and give it the next free Monday
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { loadDays, siteToday } from './lib.mjs';
 
 const DIR = 'content/days';
 
-/** The first date after `today` that has no day yet. */
+/** The first Monday after `today` that has no post yet. */
 export function nextFree(dates, today) {
   const taken = new Set(dates);
   const d = new Date(today);
-  do d.setUTCDate(d.getUTCDate() + 1); while (taken.has(d.toISOString().slice(0, 10)));
+  do d.setUTCDate(d.getUTCDate() + 1); while (d.getUTCDay() !== 1 || taken.has(d.toISOString().slice(0, 10)));
   return d.toISOString().slice(0, 10);
 }
 
