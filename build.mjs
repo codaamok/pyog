@@ -6,7 +6,16 @@ import { marked } from 'marked';
 import { esc, loadDays, longDate, monthName, parse, readingTime, shortDate, siteToday } from './lib.mjs';
 
 const SITE = 'https://pyog.uk';
-const HEADLINE = 'fuck the noise.';
+// The big homepage headline. Each refresh shows the next one; the first is what new visitors see.
+const HEADLINES = [
+  'fuck the noise.',
+  'let them talk.',
+  'eyes on your own game.',
+  'not your noise.',
+  'mute the crowd.',
+  'your move.',
+  'less noise. more you.',
+];
 const TAGLINE = 'one thing a day to help you play your own game.';
 const EXT = process.env.PYOG_EXT ?? '';
 const today = process.env.PYOG_TODAY ?? siteToday();
@@ -95,7 +104,16 @@ function home(days) {
   const recent = days.slice(0, -1).reverse().slice(0, 3);
   return `<section class="hero">
 <p class="brand">play your own game</p>
-<h1>${HEADLINE}</h1>
+<h1 id="headline">${esc(HEADLINES[0])}</h1>
+<script>
+// Runs before the page is drawn, so the headline never flickers.
+try {
+  const lines = ${JSON.stringify(HEADLINES).replace(/</g, '\\u003c')};
+  const n = (Number(localStorage.getItem('pyog-headline')) || 0) % lines.length;
+  document.getElementById('headline').textContent = lines[n];
+  localStorage.setItem('pyog-headline', n + 1);
+} catch {}
+</script>
 </section>
 <section class="block">
 <h2>what is this?</h2>

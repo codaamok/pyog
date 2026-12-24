@@ -29,7 +29,7 @@ Write it in `content/philosophy.md`, then delete the `placeholder: true` line.
 
 ## Look
 
-Colours are at the top of `static/style.css`. The headline is at the top of `build.mjs`.
+Colours are at the top of `static/style.css`. The rotating headlines are at the top of `build.mjs`.
 
 ## Run it
 
