@@ -16,7 +16,7 @@ for (const a of $$('[data-video]')) {
   });
 }
 
-// Copy a day's link.
+// Copy a week's link.
 for (const b of $$('[data-share]')) {
   const before = b.innerHTML;
   b.addEventListener('click', async () => {
@@ -30,7 +30,7 @@ for (const b of $$('[data-share]')) {
   });
 }
 
-// Your one move: kept in this browser only, for this day only.
+// Your one move: kept in this browser only, for this week only.
 const form = document.querySelector('.move');
 if (form) {
   const key = 'pyog-move';

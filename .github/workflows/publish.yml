@@ -3,9 +3,11 @@ on:
   push:
     branches: [main]
   schedule:
-    # 6am in London is 05:00 UTC in summer and 06:00 UTC in winter, so run at both.
-    - cron: '2 5 * * *'
-    - cron: '2 6 * * *'
+    # Mondays. 6am in London is 05:00 UTC in summer and 06:00 UTC in winter, so run at both.
+    # The last run is a second chance in case GitHub fails the others.
+    - cron: '2 5 * * 1'
+    - cron: '2 6 * * 1'
+    - cron: '32 7 * * 1'
   workflow_dispatch:
 permissions:
   contents: read

@@ -42,7 +42,7 @@ export function youtubeId(url) {
 
 export const readingTime = (text) => `${Math.max(1, Math.round(text.split(/\s+/).length / 220))} min read`;
 
-/** Turn {name, text} files into days, oldest first, numbered from 1. Throws on any mistake. */
+/** Turn {name, text} files into weekly posts, oldest first, numbered from 1. Throws on any mistake. */
 export function loadDays(files) {
   return files
     .slice()
@@ -52,6 +52,7 @@ export function loadDays(files) {
       const real = /^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(date)) &&
         new Date(date).toISOString().slice(0, 10) === date;
       if (!real) throw new Error(`${name}: name must be a date like 2026-12-25.md`);
+      if (new Date(date).getUTCDay() !== 1) throw new Error(`${name}: must be a Monday`);
       const { data, body } = parse(text, name);
       if (!data.title) throw new Error(`${name}: needs a title`);
       if (!KINDS[data.kind]) throw new Error(`${name}: kind must be video, article or link`);
@@ -59,7 +60,7 @@ export function loadDays(files) {
       const video = data.kind === 'video' ? youtubeId(data.url) : null;
       if (data.kind === 'video' && !video) throw new Error(`${name}: video url must be a YouTube link`);
       return {
-        ...data, date, body, video, n: i + 1, slug: `day-${i + 1}`,
+        ...data, date, body, video, n: i + 1, slug: `week-${i + 1}`,
         creator: data.creator ?? (data.kind === 'article' ? 'written here' : ''),
         length: data.length ?? (data.kind === 'article' ? readingTime(body) : ''),
         html: marked.parse(body),

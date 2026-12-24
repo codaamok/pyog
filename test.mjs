@@ -22,13 +22,14 @@ test('headers keep colons in values', () => {
 });
 
 const file = (name, head) => ({ name, text: `---\n${head}\n---\nbody` });
-test('days are numbered by date, and mistakes stop the build', () => {
+test('posts are numbered by date, and mistakes stop the build', () => {
   const ok = 'title: t\nkind: article';
-  assert.deepEqual(loadDays([file('2027-01-02.md', ok), file('2026-12-31.md', ok)]).map((d) => [d.n, d.date]), [[1, '2026-12-31'], [2, '2027-01-02']]);
+  assert.deepEqual(loadDays([file('2027-01-04.md', ok), file('2026-12-28.md', ok)]).map((d) => [d.n, d.date]), [[1, '2026-12-28'], [2, '2027-01-04']]);
   assert.throws(() => loadDays([file('2027-02-30.md', ok)]), /date/);
-  assert.throws(() => loadDays([file('2027-01-01.md', 'title: t\nkind: post')]), /kind/);
-  assert.throws(() => loadDays([file('2027-01-01.md', 'title: t\nkind: link\nurl: javascript:alert(1)')]), /https/);
-  assert.throws(() => loadDays([file('2027-01-01.md', 'title: t\nkind: video\nurl: https://vimeo.com/1')]), /YouTube/);
+  assert.throws(() => loadDays([file('2027-01-05.md', ok)]), /Monday/);
+  assert.throws(() => loadDays([file('2027-01-04.md', 'title: t\nkind: post')]), /kind/);
+  assert.throws(() => loadDays([file('2027-01-04.md', 'title: t\nkind: link\nurl: javascript:alert(1)')]), /https/);
+  assert.throws(() => loadDays([file('2027-01-04.md', 'title: t\nkind: video\nurl: https://vimeo.com/1')]), /YouTube/);
 });
 
 test('a draft takes the next free Monday, and repeats are refused', () => {

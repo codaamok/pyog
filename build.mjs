@@ -1,5 +1,5 @@
-// Builds the site into dist/. Only days up to today are published; later ones wait their turn.
-//   PYOG_TODAY=2026-12-27  build as if it were that day
+// Builds the site into dist/. Only posts dated up to today are published; later ones wait their turn.
+//   PYOG_TODAY=2026-12-28  build as if it were that day
 //   PYOG_EXT=.html         link to "archive.html" rather than "archive" (for previewing without a server)
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { marked } from 'marked';
@@ -16,7 +16,7 @@ const HEADLINES = [
   'run your own race.',
   'their opinion. your life.',
 ];
-const TAGLINE = 'one thing a day to help you play your own game.';
+const TAGLINE = 'one thing a week to help you play your own game.';
 const EXT = process.env.PYOG_EXT ?? '';
 const today = process.env.PYOG_TODAY ?? siteToday();
 
@@ -55,7 +55,7 @@ ${rootLinks ? '<base href="/">\n<meta name="robots" content="noindex">' : `<link
 <a class="skip" href="${to(page)}#main">skip to content</a>
 <header class="wrap top">
 <a class="brand logo" href="${to('index')}">pyog<i>.</i></a>
-<nav aria-label="main">${item('index', 'today')}${item('archive', 'archive')}${item('philosophy', 'the philosophy')}</nav>
+<nav aria-label="main">${item('index', 'this week')}${item('archive', 'archive')}${item('philosophy', 'the philosophy')}</nav>
 </header>
 <main id="main" class="wrap">
 ${body}
@@ -69,10 +69,10 @@ ${body}
 const meta = (d) => [d.creator, d.kind === 'video' ? 'youtube' : '', d.length].filter(Boolean).map(esc).join(' · ');
 const kind = (d) => `<span class="kind">${d.kind}</span>`;
 const share = (d, label) =>
-  `<button type="button" class="${label ? 'ghost' : 'icon'}" data-share="${url(d.slug)}"${label ? '' : ` aria-label="copy share link for day ${d.n}"`}>${label ||
+  `<button type="button" class="${label ? 'ghost' : 'icon'}" data-share="${url(d.slug)}"${label ? '' : ` aria-label="copy share link for week ${d.n}"`}>${label ||
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>'}</button>`;
 
-/** The day's content itself. Videos load nothing from YouTube until someone presses play. */
+/** The week's content itself. Videos load nothing from YouTube until someone presses play. */
 function thing(d, level) {
   const player = d.video
     ? `<div class="player"><a href="${esc(d.url)}" data-video="${d.video}" aria-label="play video: ${esc(d.title)}"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg></a></div>`
@@ -93,7 +93,7 @@ ${out ? `<p class="out">${out}</p>` : ''}`;
 }
 
 const row = (d) => `<li>
-<span class="when"><b>day ${d.n}</b><small>${shortDate(d.date)}</small></span>
+<span class="when"><b>week ${d.n}</b><small>${shortDate(d.date)}</small></span>
 ${kind(d)}
 <a class="what" href="${to(d.slug)}">${esc(d.title)}<small>${meta(d)}</small></a>
 ${share(d)}
@@ -119,27 +119,27 @@ try {
 <h2>what is this?</h2>
 <div class="prose">
 <p>${brand('play your own game')} means putting all of your attention on your own actions, your own growth and the things you truly care about. What other people say or don't say, do or don't do, is noise. You stop measuring yourself against it.</p>
-<p>This site gives you one piece of content a day that teaches that mindset. A video, an article, or something written here. Watch or read it, pick one move for your day, then close the tab and go do it.</p>
+<p>Every Monday, this site gives you one piece of content that teaches that mindset. A video, an article, or something written here. Watch or read it, pick one move for your week, then close the tab and go do it.</p>
 </div>
 <ul class="rules">
-<li><b>one thing a day</b>No endless feed to scroll.</li>
+<li><b>one thing a week</b>No endless feed to scroll.</li>
 <li><b>only on-message</b>Hand-picked for this philosophy.</li>
 <li><b>no scoreboard</b>No likes, followers or comments.</li>
 </ul>
 <p><a href="${to('philosophy')}">read the full philosophy</a></p>
 </section>
-<section class="block" id="today">
-<div class="head"><h2>today's one thing</h2>${d ? `<span class="meta">day ${d.n} · ${longDate(d.date)}</span>` : ''}</div>
+<section class="block" id="this-week">
+<div class="head"><h2>this week's one thing</h2>${d ? `<span class="meta">week ${d.n} · ${longDate(d.date)}</span>` : ''}</div>
 ${d ? `${thing(d, 'h3')}
 <form class="move" data-day="${d.date}">
-<label for="move">after this: what is your one move today?</label>
+<label for="move">after this: what is your one move this week?</label>
 <input id="move" type="text" maxlength="200" autocomplete="off" placeholder="e.g. train before I open any app">
 <p class="locked" role="status"></p>
 <div class="actions"><button type="submit" class="button">lock it in</button>${share(d, 'copy share link')}</div>
 </form>` : '<p class="prose">the first one lands soon.</p>'}
 </section>
 ${recent.length ? `<section class="block">
-<div class="head"><h2>previous days</h2><a href="${to('archive')}">see the full archive</a></div>
+<div class="head"><h2>previous weeks</h2><a href="${to('archive')}">see the full archive</a></div>
 <ul class="rows">${recent.map(row).join('')}</ul>
 </section>` : ''}`;
 }
@@ -151,7 +151,7 @@ function archive(days) {
   const filters = [['all', 'all'], ['video', 'videos'], ['article', 'written here'], ['link', 'linked articles']];
   return `<section class="intro">
 <h1>the archive</h1>
-<p>Every day's one thing, kept here to rewatch, reread, reference or share.</p>
+<p>Every week's one thing, kept here to rewatch, reread, reference or share.</p>
 ${past.length ? `<div class="filters" hidden>
 <input id="q" type="search" aria-label="search the archive" placeholder="search titles and creators">
 ${filters.map(([k, l]) => `<button type="button" data-filter="${k}" aria-pressed="${k === 'all'}">${l}</button>`).join('')}
@@ -161,18 +161,18 @@ ${past.length
     ? [...months].map(([m, list]) => `<section class="month"><h2>${m}</h2><ul class="rows">${list
       .map((d) => row(d).replace('<li>', `<li data-kind="${d.kind}">`)).join('')}</ul></section>`).join('') +
       '<p class="none" role="status" hidden>nothing matches that.</p>'
-    : '<p class="none">nothing here yet. today is day one.</p>'}`;
+    : '<p class="none">nothing here yet. past weeks will live here.</p>'}`;
 }
 
 function day(d, days) {
   const prev = days[d.n - 2];
   const next = days[d.n];
   return `<article class="day">
-<p class="meta">day ${d.n} · ${longDate(d.date)}</p>
+<p class="meta">week ${d.n} · ${longDate(d.date)}</p>
 ${thing(d, 'h1')}
 <div class="actions">${share(d, 'copy share link')}</div>
 </article>
-<nav class="pager" aria-label="other days">${prev ? `<a href="${to(prev.slug)}">day ${prev.n}</a>` : '<span></span>'}${next ? `<a href="${to(next.slug)}">day ${next.n}</a>` : ''}</nav>`;
+<nav class="pager" aria-label="other weeks">${prev ? `<a href="${to(prev.slug)}">week ${prev.n}</a>` : '<span></span>'}${next ? `<a href="${to(next.slug)}">week ${next.n}</a>` : ''}</nav>`;
 }
 
 function philosophy() {
@@ -189,7 +189,7 @@ ${data.placeholder === 'true' ? '<p class="placeholder">placeholder: this articl
 ${data.placeholder === 'true' ? '' : `<p class="meta">${readingTime(body)}</p>`}
 <nav class="contents" aria-label="in this article">${heads.map((h, i) => `<a href="${to('philosophy')}#s${i + 1}">${h}</a>`).join('')}</nav>
 <div class="prose">${html}</div>
-<div class="actions"><a class="button" href="${to('index')}">see today's one thing</a><a class="ghost" href="${to('archive')}">browse the archive</a></div>
+<div class="actions"><a class="button" href="${to('index')}">see this week's one thing</a><a class="ghost" href="${to('archive')}">browse the archive</a></div>
 </article>`;
 }
 
@@ -205,10 +205,10 @@ const pages = ['index', 'archive', 'philosophy', ...days.map((d) => d.slug)];
 const write = (page, o) => writeFileSync(`dist/${page}.html`, layout({ page, ...o }));
 
 write('index', { nav: 'index', title: 'pyog: play your own game', description: TAGLINE, body: home(days) });
-write('archive', { nav: 'archive', title: 'the archive · pyog', description: "every day's one thing, kept to rewatch, reread or share.", body: archive(days) });
+write('archive', { nav: 'archive', title: 'the archive · pyog', description: "every week's one thing, kept to rewatch, reread or share.", body: archive(days) });
 write('philosophy', { nav: 'philosophy', title: 'the philosophy · pyog', description: 'what play your own game really means.', body: philosophy() });
 for (const d of days) write(d.slug, { title: `${d.title} · pyog`, description: plain(d.html).slice(0, 180) || TAGLINE, body: day(d, days) });
-write('404', { rootLinks: true, title: 'not found · pyog', description: TAGLINE, body: `<section class="hero"><h1>just noise.</h1><p class="prose">there's nothing at this address. <a href="${to('index')}">see today's one thing</a></p></section>` });
+write('404', { rootLinks: true, title: 'not found · pyog', description: TAGLINE, body: `<section class="hero"><h1>just noise.</h1><p class="prose">there's nothing at this address. <a href="${to('index')}">see this week's one thing</a></p></section>` });
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((p) => `<url><loc>${url(p)}</loc></url>`).join('')}</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 

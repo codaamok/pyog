@@ -1,10 +1,12 @@
 # pyog.uk
 
-One thing a day to help you play your own game.
+One thing a week to help you play your own game.
 
-## Add a day
+## Add a week
 
-Add a file to `content/days/` named for its date, such as `2027-01-05.md`. It goes live at 6am UK time that day, and the day before moves to the archive. On a day with no file, the latest one stays up.
+Posts go live on Mondays. Add a file to `content/days/` named for a Monday, such as `2027-01-04.md`. It goes live at 6am UK time that day, and the week before moves to the archive. In a week with no file, the latest one stays up.
+
+Everything in `content/days/` has been approved by Adam. Drafts are kept out of this repository until he approves them.
 
 ```
 ---
@@ -19,9 +21,9 @@ A line or two on why it matters.
 
 `kind` is `video` (a YouTube link), `link` (someone else's article) or `article` (written here, with no `url`). `length` is optional.
 
-Days are numbered in date order, and share links use that number. Don't slot a new day in before one that is already live, or the numbers shift.
+Weeks are numbered in date order, and share links use that number. Don't slot a new week in before one that is already live, or the numbers shift.
 
-This repository is public, so upcoming days can be read here before they go live.
+This repository is public, so upcoming weeks can be read here before they go live.
 
 Once a draft is approved, `node queue.mjs draft.md` gives it the next free Monday. It checks the draft and refuses a link that has been used before. `node queue.mjs` on its own lists what's coming up. Drafts waiting for approval stay out of this repository.
 
