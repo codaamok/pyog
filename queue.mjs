@@ -6,6 +6,9 @@ import { pathToFileURL } from 'node:url';
 import { loadDays, siteToday } from './lib.mjs';
 
 const DIR = 'content/days';
+const FIRST = '2027-01-04'; // the first Monday to post on
+
+const dayBefore = (date) => new Date(Date.parse(date) - 864e5).toISOString().slice(0, 10);
 
 /** The first Monday after `today` that has no post yet. */
 export function nextFree(dates, today) {
@@ -33,7 +36,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const today = siteToday();
   if (process.argv[2]) {
     const text = readFileSync(process.argv[2], 'utf8');
-    const { name, title } = place(files, text, today);
+    const { name, title } = place(files, text, today < FIRST ? dayBefore(FIRST) : today);
     writeFileSync(`${DIR}/${name}`, text, { flag: 'wx' });
     console.log(`queued ${name}: ${title}`);
   } else {
