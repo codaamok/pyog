@@ -1,0 +1,36 @@
+# pyog.uk
+
+One thing a day to help you play your own game.
+
+## Add a day
+
+Add a file to `content/days/` named for its date, such as `2027-01-05.md`. It goes live at 6am UK time that day, and the day before moves to the archive. On a day with no file, the latest one stays up.
+
+```
+---
+title: Let them
+kind: video
+url: https://www.youtube.com/watch?v=P91b4civBxA
+creator: Mel Robbins
+length: 12 min
+---
+A line or two on why it matters.
+```
+
+`kind` is `video` (a YouTube link), `link` (someone else's article) or `article` (written here, with no `url`). `length` is optional.
+
+Days are numbered in date order, and share links use that number. Don't slot a new day in before one that is already live, or the numbers shift.
+
+This repository is public, so upcoming days can be read here before they go live.
+
+## The philosophy article
+
+Write it in `content/philosophy.md`, then delete the `placeholder: true` line.
+
+## Look
+
+Colours are at the top of `static/style.css`. The headline is at the top of `build.mjs`.
+
+## Run it
+
+`npm ci && npm test && npm run build` writes the site to `dist/`.
