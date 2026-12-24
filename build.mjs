@@ -8,12 +8,10 @@ import { esc, loadDays, longDate, monthName, parse, readingTime, shortDate, site
 const SITE = 'https://pyog.uk';
 // The big homepage headline. Each refresh shows the next one; the first is what new visitors see.
 const HEADLINES = [
-  'fuck the noise.',
   'let them talk.',
   'eyes on your own game.',
   'not your noise.',
   'mute the crowd.',
-  'your move.',
   'less noise. more you.',
 ];
 const TAGLINE = 'one thing a day to help you play your own game.';
