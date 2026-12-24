@@ -117,6 +117,7 @@ try {
 </section>
 <section class="block">
 <h2>what is this?</h2>
+<p class="ask">Do you hold back because of what people might think or say?</p>
 <div class="prose">
 <p>${brand('play your own game')} means putting all of your attention on your own actions, your own growth and the things you truly care about. What other people say or don't say, do or don't do, is noise. You stop measuring yourself against it.</p>
 <p>Every Monday, this site gives you one piece of content that teaches that mindset. A video, an article, or something written here. Watch or read it, pick one move for your week, then close the tab and go do it.</p>
