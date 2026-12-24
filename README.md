@@ -23,6 +23,8 @@ Days are numbered in date order, and share links use that number. Don't slot a n
 
 This repository is public, so upcoming days can be read here before they go live.
 
+To give a day the next empty date instead, write it anywhere and run `node queue.mjs draft.md`. It checks the draft and refuses a link that has been used before. `node queue.mjs` on its own lists what's coming up.
+
 ## The philosophy article
 
 Write it in `content/philosophy.md`, then delete the `placeholder: true` line.

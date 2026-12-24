@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { loadDays, parse, siteToday, youtubeId } from './lib.mjs';
+import { place } from './queue.mjs';
 
 test('the day turns over at 6am London, winter and summer', () => {
   assert.equal(siteToday(new Date('2026-12-25T05:59:00Z')), '2026-12-24');
@@ -28,4 +29,13 @@ test('days are numbered by date, and mistakes stop the build', () => {
   assert.throws(() => loadDays([file('2027-01-01.md', 'title: t\nkind: post')]), /kind/);
   assert.throws(() => loadDays([file('2027-01-01.md', 'title: t\nkind: link\nurl: javascript:alert(1)')]), /https/);
   assert.throws(() => loadDays([file('2027-01-01.md', 'title: t\nkind: video\nurl: https://vimeo.com/1')]), /YouTube/);
+});
+
+test('a draft takes the next empty day, and repeats are refused', () => {
+  const link = (u) => `---\ntitle: t\nkind: link\nurl: ${u}\n---\nbody`;
+  const files = [{ name: '2026-12-30.md', text: link('https://a.com/1') }, { name: '2027-01-01.md', text: link('https://a.com/2') }];
+  assert.equal(place(files, link('https://a.com/3'), '2026-12-29').name, '2026-12-31.md');
+  assert.equal(place(files, link('https://a.com/3'), '2026-12-31').name, '2027-01-02.md');
+  assert.throws(() => place(files, link('https://a.com/1'), '2026-12-29'), /already on 2026-12-30/);
+  assert.throws(() => place(files, link('http://a.com/3'), '2026-12-29'), /https/);
 });
