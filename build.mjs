@@ -72,7 +72,7 @@ ${body}
 const meta = (d) => [d.creator, d.kind === 'video' ? 'youtube' : '', d.length].filter(Boolean).map(esc).join(' · ');
 const kind = (d) => `<span class="kind">${d.kind}</span>`;
 const share = (d, label) =>
-  `<button type="button" class="${label ? 'ghost' : 'icon'}" data-share="${url(d.slug)}"${label ? '' : ` aria-label="copy share link for week ${d.n}"`}>${label ||
+  `<button type="button" class="${label ? 'ghost' : 'icon'}" data-share="${url(d.slug)}"${label ? '' : ` aria-label="copy share link for ${esc(d.title)}"`}>${label ||
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>'}</button>`;
 
 /** The week's content itself. Videos load only their thumbnail from YouTube until someone presses play. */
@@ -96,7 +96,7 @@ ${out ? `<p class="out">${out}</p>` : ''}`;
 }
 
 const row = (d) => `<li>
-<span class="when"><b>week ${d.n}</b><small>${shortDate(d.date)}</small></span>
+<span class="when">${shortDate(d.date)}</span>
 ${kind(d)}
 <a class="what" href="${to(d.slug)}">${esc(d.title)}<small>${meta(d)}</small></a>
 ${share(d)}
@@ -132,7 +132,7 @@ try {
 <p><a href="${to('philosophy')}">read the full philosophy</a></p>
 </section>
 <section class="block" id="this-week">
-<div class="head"><h2>this week's one thing</h2>${d ? `<span class="meta">week ${d.n} · ${longDate(d.date)}</span>` : ''}</div>
+<div class="head"><h2>this week's one thing</h2>${d ? `<span class="meta">${longDate(d.date)}</span>` : ''}</div>
 ${d ? `${thing(d, 'h3')}
 <div class="actions">${share(d, 'copy share link')}</div>` : '<p class="prose">the first one lands soon.</p>'}
 </section>
@@ -166,11 +166,11 @@ function day(d, days) {
   const prev = days[d.n - 2];
   const next = days[d.n];
   return `<article class="day">
-<p class="meta">week ${d.n} · ${longDate(d.date)}</p>
+<p class="meta">${longDate(d.date)}</p>
 ${thing(d, 'h1')}
 <div class="actions">${share(d, 'copy share link')}</div>
 </article>
-<nav class="pager" aria-label="other weeks">${prev ? `<a href="${to(prev.slug)}">week ${prev.n}</a>` : '<span></span>'}${next ? `<a href="${to(next.slug)}">week ${next.n}</a>` : ''}</nav>`;
+<nav class="pager" aria-label="other weeks">${prev ? `<a href="${to(prev.slug)}">${longDate(prev.date)}</a>` : '<span></span>'}${next ? `<a href="${to(next.slug)}">${longDate(next.date)}</a>` : ''}</nav>`;
 }
 
 function philosophy() {

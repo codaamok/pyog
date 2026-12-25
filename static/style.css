@@ -76,7 +76,6 @@ input { width: 100%; min-height: 48px; padding: 12px 14px; font-size: 16px; back
 
 .rows li { display: flex; gap: 16px; align-items: center; padding-block: 16px; border-bottom: 1px solid var(--line); }
 .when { width: 64px; flex: none; }
-.when b { display: block; font-weight: 400; }
 small { display: block; font-size: 13px; color: var(--quiet); }
 .rows .kind { width: 62px; flex: none; text-align: center; }
 .what { flex: 1; color: var(--ink); text-decoration: none; }
@@ -110,7 +109,7 @@ small { display: block; font-size: 13px; color: var(--quiet); }
   .top nav { gap: 20px; }
   .rules { grid-template-columns: 1fr; }
   .rows li { display: grid; grid-template-columns: 1fr auto 44px; gap: 8px 12px; }
-  .when { width: auto; display: flex; gap: 10px; align-items: baseline; }
+  .when { width: auto; }
   .rows .kind { order: 1; }
   .rows .icon { order: 2; }
   .what { order: 3; grid-column: 1 / -1; }
