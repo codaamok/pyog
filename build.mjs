@@ -1,4 +1,4 @@
-// Builds the site into dist/. Only posts dated up to today are published; later ones wait their turn.
+// Builds the site into dist/. Only posts dated up to today are published; later ones wait their turn unless marked `early: true`.
 //   PYOG_TODAY=2026-12-28  build as if it were that day
 //   PYOG_EXT=.html         link to "archive.html" rather than "archive" (for previewing without a server)
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -196,7 +196,7 @@ ${data.placeholder === 'true' ? '' : `<p class="meta">${readingTime(body)}</p>`}
 const files = readdirSync('content/days').filter((f) => f.endsWith('.md'))
   .map((name) => ({ name, text: readFileSync(`content/days/${name}`, 'utf8') }));
 const all = loadDays(files);
-const days = all.filter((d) => d.date <= today);
+const days = all.filter((d) => d.date <= today || d.early === 'true');
 
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist');

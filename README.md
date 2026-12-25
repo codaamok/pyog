@@ -21,6 +21,8 @@ A line or two on why it matters.
 
 `kind` is `video` (a YouTube link), `link` (someone else's article) or `article` (written here, with no `url`). `length` is optional.
 
+Add `early: true` to put a post live straight away while it still shows its Monday date. Only do that for the next one in line.
+
 Weeks are numbered in date order, and share links use that number. Don't slot a new week in before one that is already live, or the numbers shift.
 
 This repository is public, so upcoming weeks can be read here before they go live.
