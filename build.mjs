@@ -1,6 +1,7 @@
 // Builds the site into dist/. Only posts dated up to today are published; later ones wait their turn unless marked `early: true`.
 //   PYOG_TODAY=2026-12-28  build as if it were that day
 //   PYOG_EXT=.html         link to "archive.html" rather than "archive" (for previewing without a server)
+import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { marked } from 'marked';
 import { esc, loadDays, longDate, monthName, parse, readingTime, shortDate, siteToday } from './lib.mjs';
@@ -23,6 +24,8 @@ const today = process.env.PYOG_TODAY ?? siteToday();
 const brand = (s) => `<span class="brand">${s}</span>`;
 const to = (page) => (page === 'index' ? (EXT ? 'index.html' : './') : page + EXT);
 const url = (page) => (page === 'index' ? `${SITE}/` : `${SITE}/${page}`);
+// Cloudflare keeps files for hours, so each address changes whenever its file does.
+const asset = (f) => `${f}?v=${createHash('sha256').update(readFileSync(`static/${f}`)).digest('hex').slice(0, 8)}`;
 const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 function layout({ page, title, description, body, nav = '', rootLinks = false }) {
@@ -43,13 +46,13 @@ ${rootLinks ? '<base href="/">\n<meta name="robots" content="noindex">' : `<link
 <meta property="og:title" content="${esc(t)}">
 <meta property="og:description" content="${esc(d)}">
 <meta property="og:url" content="${url(page)}">
-<meta property="og:image" content="${SITE}/link-image.png">
+<meta property="og:image" content="${SITE}/${asset('link-image.png')}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<script src="site.js" defer></script>
+<link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml">
+<link rel="stylesheet" href="${asset('style.css')}">
+<script src="${asset('site.js')}" defer></script>
 </head>
 <body>
 <a class="skip" href="${to(page)}#main">skip to content</a>
