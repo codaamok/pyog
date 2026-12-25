@@ -75,10 +75,10 @@ const share = (d, label) =>
   `<button type="button" class="${label ? 'ghost' : 'icon'}" data-share="${url(d.slug)}"${label ? '' : ` aria-label="copy share link for week ${d.n}"`}>${label ||
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>'}</button>`;
 
-/** The week's content itself. Videos load nothing from YouTube until someone presses play. */
+/** The week's content itself. Videos load only their thumbnail from YouTube until someone presses play. */
 function thing(d, level) {
   const player = d.video
-    ? `<div class="player"><a href="${esc(d.url)}" data-video="${d.video}" aria-label="play video: ${esc(d.title)}"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg></a></div>`
+    ? `<div class="player"><a href="${esc(d.url)}" data-video="${d.video}" aria-label="play video: ${esc(d.title)}"><img src="https://i.ytimg.com/vi/${d.video}/maxresdefault.jpg" alt="" referrerpolicy="no-referrer"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg></a></div>`
     : '';
   const out = {
     video: `<a href="${esc(d.url)}">watch on youtube</a>`,

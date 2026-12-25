@@ -1,5 +1,15 @@
 const $$ = (s) => document.querySelectorAll(s);
 
+// Some videos have no large thumbnail: YouTube sends a tiny grey one instead, so use the size every video has.
+for (const img of $$('.player img')) {
+  const check = () => {
+    if (img.naturalWidth <= 120 && !img.src.includes('hqdefault')) img.src = img.src.replace('maxresdefault', 'hqdefault');
+  };
+  if (img.complete) check();
+  img.addEventListener('load', check);
+  img.addEventListener('error', check);
+}
+
 // Play: swap the button for YouTube's cookie-free player.
 for (const a of $$('[data-video]')) {
   a.addEventListener('click', (e) => {
