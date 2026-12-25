@@ -21,6 +21,8 @@ A line or two on why it matters.
 
 `kind` is `video` (a YouTube link), `link` (someone else's article) or `article` (written here, with no `url`). `length` is optional.
 
+`creator` is the handle for social media, such as `@MikeIsraetelMakingProgress`. Use a name when there is no clear handle.
+
 Add `early: true` to put a post live straight away while it still shows its Monday date. Only do that for the next one in line.
 
 Weeks are numbered in date order, and share links use that number. Don't slot a new week in before one that is already live, or the numbers shift.
