@@ -135,12 +135,7 @@ try {
 <section class="block" id="this-week">
 <div class="head"><h2>this week's one thing</h2>${d ? `<span class="meta">week ${d.n} · ${longDate(d.date)}</span>` : ''}</div>
 ${d ? `${thing(d, 'h3')}
-<form class="move" data-day="${d.date}">
-<label for="move">after this: what is your one move this week?</label>
-<input id="move" type="text" maxlength="200" autocomplete="off" placeholder="e.g. train before I open any app">
-<p class="locked" role="status"></p>
-<div class="actions"><button type="submit" class="button">lock it in</button>${share(d, 'copy share link')}</div>
-</form>` : '<p class="prose">the first one lands soon.</p>'}
+<div class="actions">${share(d, 'copy share link')}</div>` : '<p class="prose">the first one lands soon.</p>'}
 </section>
 ${recent.length ? `<section class="block">
 <div class="head"><h2>previous weeks</h2><a href="${to('archive')}">see the full archive</a></div>
@@ -149,23 +144,23 @@ ${recent.length ? `<section class="block">
 }
 
 function archive(days) {
-  const past = days.slice(0, -1).reverse();
-  const months = Map.groupBy ? Map.groupBy(past, (d) => monthName(d.date)) : new Map();
-  if (!Map.groupBy) for (const d of past) months.set(monthName(d.date), [...(months.get(monthName(d.date)) ?? []), d]);
+  const posts = days.toReversed();
+  const months = Map.groupBy ? Map.groupBy(posts, (d) => monthName(d.date)) : new Map();
+  if (!Map.groupBy) for (const d of posts) months.set(monthName(d.date), [...(months.get(monthName(d.date)) ?? []), d]);
   const filters = [['all', 'all'], ['video', 'videos'], ['article', 'written here'], ['link', 'linked articles']];
   return `<section class="intro">
 <h1>the archive</h1>
 <p>Every week's one thing, kept here to rewatch, reread, reference or share.</p>
-${past.length ? `<div class="filters" hidden>
+${posts.length ? `<div class="filters" hidden>
 <input id="q" type="search" aria-label="search the archive" placeholder="search titles and creators">
 ${filters.map(([k, l]) => `<button type="button" data-filter="${k}" aria-pressed="${k === 'all'}">${l}</button>`).join('')}
 </div>` : ''}
 </section>
-${past.length
+${posts.length
     ? [...months].map(([m, list]) => `<section class="month"><h2>${m}</h2><ul class="rows">${list
       .map((d) => row(d).replace('<li>', `<li data-kind="${d.kind}">`)).join('')}</ul></section>`).join('') +
       '<p class="none" role="status" hidden>nothing matches that.</p>'
-    : '<p class="none">nothing here yet. past weeks will live here.</p>'}`;
+    : '<p class="none">nothing here yet.</p>'}`;
 }
 
 function day(d, days) {

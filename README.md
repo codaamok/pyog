@@ -4,7 +4,7 @@ One thing a week to help you focus on becoming who and what you want to be.
 
 ## Add a week
 
-Posts go live on Mondays. Add a file to `content/days/` named for a Monday, such as `2027-01-04.md`. It goes live at 6am UK time that day, and the week before moves to the archive. In a week with no file, the latest one stays up.
+Posts go live on Mondays. Add a file to `content/days/` named for a Monday, such as `2027-01-04.md`. It goes live at 6am UK time that day, and joins the archive straight away. In a week with no file, the latest one stays up.
 
 Everything in `content/days/` has been approved by Adam. Drafts are kept out of this repository until he approves them.
 
