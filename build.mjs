@@ -43,7 +43,7 @@ ${rootLinks ? '<base href="/">\n<meta name="robots" content="noindex">' : `<link
 <meta property="og:title" content="${esc(t)}">
 <meta property="og:description" content="${esc(d)}">
 <meta property="og:url" content="${url(page)}">
-<meta property="og:image" content="${SITE}/share.png">
+<meta property="og:image" content="${SITE}/link-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
